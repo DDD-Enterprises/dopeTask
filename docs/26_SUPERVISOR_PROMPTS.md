@@ -19,7 +19,7 @@ Runtime note: the low-level `tp exec` plane currently supports `gemini`, `codex`
 | Surface | Recommended target | Why |
 | --- | --- | --- |
 | ChatGPT | `gpt-5.4` | Current OpenAI docs present GPT-5.4 as the latest/default frontier model. |
-| Claude web | `claude-sonnet-4-6` for normal work, `claude-opus-4-6` for the hardest planning | Anthropic’s current models overview lists Sonnet 4.6 and Opus 4.6 as the latest Claude models. |
+| Claude web | `claude-sonnet-5-6` for normal work, `claude-opus-5-6` for the hardest planning | Anthropic’s current models overview lists Sonnet 5.6 and Opus 5.6 as the latest Claude models. |
 
 ### CLI and workspace-aware agents
 
@@ -71,16 +71,16 @@ For ChatGPT:
 dopetask ops export --platform chatgpt --model gpt-5.4
 ```
 
-For Claude web with Sonnet 4.6:
+For Claude web with Sonnet 5.6:
 
 ```bash
-dopetask ops export --platform claude --model claude-sonnet-4-6
+dopetask ops export --platform claude --model claude-sonnet-5-6
 ```
 
-For Claude web with Opus 4.6:
+For Claude web with Opus 5.6:
 
 ```bash
-dopetask ops export --platform claude --model claude-opus-4-6
+dopetask ops export --platform claude --model claude-opus-5-6
 ```
 
 The exported prompt is written to:
@@ -132,7 +132,7 @@ If you want to force a specific target file:
 
 ```bash
 dopetask ops apply --target AGENTS.md --platform codex --model gpt-5.4
-dopetask ops apply --target CLAUDE.md --platform claude-code --model claude-sonnet-4-6
+dopetask ops apply --target CLAUDE.md --platform claude-code --model claude-sonnet-5-6
 dopetask ops apply --target AGENTS.md --platform gemini --model gemini-cli-0.35.3
 dopetask ops apply --target AGENTS.md --platform copilot --model copilot-cli-1.0.12
 ```
@@ -160,8 +160,8 @@ You want the canonical target to report `BLOCK_OK`. If it reports `BLOCK_STALE`,
 Use these defaults unless you have a repo-specific reason not to:
 
 - ChatGPT: `gpt-5.4`
-- Claude web: `claude-sonnet-4-6`
-- Claude Code: `claude-sonnet-4-6`
+- Claude web: `claude-sonnet-5-6`
+- Claude Code: `claude-sonnet-5-6`
 - Codex CLI: `gpt-5.4`
 - Gemini CLI: keep the dopeTask supervisor prompt in `AGENTS.md`, let Gemini CLI stay on its own current binary version
 - Copilot CLI: keep the dopeTask supervisor prompt in `AGENTS.md`, let Copilot CLI stay on its own current binary version

@@ -35,7 +35,7 @@ ops/EXPORTED_OPERATOR_PROMPT.md
 If you want Claude web instead, export a Claude-specific prompt:
 
 ```bash
-dopetask ops export --platform claude --model claude-sonnet-4-6
+dopetask ops export --platform claude --model claude-sonnet-5-6
 ```
 
 ## 2. Bootstrapping Your Session
