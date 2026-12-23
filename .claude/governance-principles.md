@@ -1,7 +1,7 @@
 # Governance Principles
 
 **Purpose**: Durable operating doctrine for Claude Code (and Codex-style agents) in this project.
-**Authority**: This module elaborates the same Truth Order / proof-and-finality regime that `AGENTS.md` mandates (when present). PAL workflow chains: if `AGENTS.md` defines them, that file is canonical and the chains below are defaults only.
+**Authority**: This module elaborates the same Truth Order / proof-and-finality regime that `AGENTS.md` mandates (when present). PAL workflow chains: if `AGENTS.md` defines them, that file is canonical; the chains below apply only when a packet requires PAL.
 **Audience**: Claude Code sessions, Codex sessions, agent-style work.
 
 ---
@@ -135,9 +135,9 @@ If authorities conflict:
 
 ## PAL Workflow Rules
 
-If the project's `AGENTS.md` defines PAL chains (e.g., a `## 4) PACKET QUALITY BAR` section), **that file is canonical** — reference it, do not duplicate. Otherwise the defaults below apply.
+If the project's `AGENTS.md` defines PAL chains (e.g., a `## 4) PACKET QUALITY BAR` section), **that file is canonical** — reference it, do not duplicate. Otherwise use PAL only when the packet requires it.
 
-Defaults for non-trivial work:
+Chains to use when a packet requires PAL without naming one:
 
 * **Minimum chain**: `analyze → planner → codereview → precommit`
 * **Risky / architecture-sensitive chain**: `analyze → thinkdeep → challenge → planner → challenge → implement → codereview → precommit → challenge`
@@ -152,7 +152,7 @@ Use for workflows, queues, async systems, retries, projections, side effects, ap
 
 ### planner
 
-Required before multi-file edits, schema changes, migrations, infra/runtime work, architecture changes. Identifies blast radius, contract surfaces, validation strategy, rollback path, unknowns.
+When PAL is in use, required before multi-file edits, schema changes, migrations, infra/runtime work, architecture changes. Identifies blast radius, contract surfaces, validation strategy, rollback path, unknowns.
 
 ### thinkdeep
 
@@ -168,7 +168,7 @@ Use when multiple valid approaches exist, contracts are unclear, migrations are 
 
 ### precommit
 
-Mandatory before declaring non-trivial work complete. Verify git status, diff scope, validation outputs, accidental edits, schema drift, generated junk, rollback feasibility. Tests passing ≠ correctness.
+When PAL is in use, mandatory before declaring non-trivial work complete. Verify git status, diff scope, validation outputs, accidental edits, schema drift, generated junk, rollback feasibility. Tests passing ≠ correctness.
 
 ---
 
@@ -366,7 +366,7 @@ Prefer:
 
 ## Required Final Structure
 
-Every substantial response must contain:
+Every final response for a supervised packet must contain:
 
 * **Change Summary** — what changed, in plain terms
 * **Authority Used** — which sources you relied on (Task Packet, runtime code, schema, tests, docs)
